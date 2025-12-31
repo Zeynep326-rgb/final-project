@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anasayfa | WeatherFashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">WeatherFashion</a>
+            </div>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="shop.html">Mağaza</a></li>
+                    <li><a href="about.html" style="color:#171818; font-weight:bold;">Hakkımızda</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i> Sepet
+                    <span id="cart-count" style="background:red; color:white; border-radius:50%; padding: 2px 6px; font-size:12px;">0</span>
+                </a>
+                <div id="login-container" style="display: inline-block; margin-left: 15px;">
+                    <button id="login-btn" class="btn-primary" style="padding: 5px 10px; cursor: pointer;">
+                        <i class="fab fa-google"></i> Giriş Yap
+                    </button>
+                </div>
+                <div id="user-info" style="display: none; align-items: center; gap: 10px; margin-left: 15px;">
+                    <img id="user-photo" src="" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%;">
+                    <span id="user-name" style="font-weight: bold; font-size: 14px;"></span>
+                    <button id="logout-btn" style="background: none; border: none; color: red; cursor: pointer; font-size: 12px;">Çıkış</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2>Hava Durumuna Göre Giyin</h2>
+            <p>Bugün ne giyeceğini düşünme, biz sana söyleyelim.</p>
+            <a href="shop.html" class="btn-cta">Alışverişe Başla</a>
+        </div>
+    </section>
+
+    <section id="weather-assistant" class="container section-padding">
+        <div class="assistant-box">
+            <h2>🌤️ Bugün Ne Giymelisin?</h2>
+            <div class="weather-controls">
+                <input type="text" id="city-input" placeholder="Şehir giriniz (Örn: Istanbul)">
+                <button id="get-weather-btn" class="btn-primary">Öneri Al</button>
+            </div>
+            <div id="weather-result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 WeatherFashion. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+<script type="module" src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - WeatherFashion</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">WeatherFashion</a>
+            </div>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="shop.html">Mağaza</a></li>
+                    <li><a href="about.html" style="color:#161617; font-weight:bold;">Hakkımızda</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i> Sepet
+                    <span id="cart-count" style="background:red; color:white; border-radius:50%; padding: 2px 6px; font-size:12px;">0</span>
+                </a>
+                <div id="login-container" style="display: inline-block; margin-left: 15px;">
+                    <button id="login-btn" class="btn-primary" style="padding: 5px 10px; cursor: pointer;">
+                        <i class="fab fa-google"></i> Giriş Yap
+                    </button>
+                </div>
+                <div id="user-info" style="display: none; align-items: center; gap: 10px; margin-left: 15px;">
+                    <img id="user-photo" src="" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%;">
+                    <span id="user-name" style="font-weight: bold; font-size: 14px;"></span>
+                    <button id="logout-btn" style="background: none; border: none; color: red; cursor: pointer; font-size: 12px;">Çıkış</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container" style="padding: 50px; text-align: center; max-width: 800px; margin: 0 auto;">
+        <h1 style="font-size: 36px; margin-bottom: 20px;">Biz Kimiz?</h1>
+        <p style="font-size: 18px; line-height: 1.6; color: #555;">
+            WeatherFashion, "Bugün ne giysem?" sorusuna teknolojik bir cevap veriyor. 
+            Anlık hava durumu verilerini analiz ederek, size o gün için en uygun, en şık ve en konforlu kıyafetleri öneriyoruz.
+        </p>
+        <br>
+        <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-top: 30px;">
+            <h3>Misyonumuz</h3>
+            <p>Modayı ve teknolojiyi birleştirerek kullanıcılarımızın hayatını kolaylaştırmak.</p>
+        </div>
+        
+        <div style="margin-top: 40px;">
+            <h3>Proje Ekibi</h3>
+            <div class="team-container" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px;">
+    
+    <div class="team-member" style="border: 1px solid #ddd; padding: 20px; border-radius: 10px; width: 250px; background: #fff;">
+        <div style="font-size: 50px; color: #555; margin-bottom: 10px;">
+            <i class="fas fa-user-circle"></i> </div>
+        <h4 style="margin: 10px 0; color: #333;">Ecenur Açar</h4>
+        <p style="color: #777; font-size: 14px;">Grup Üyesi</p>
+    </div>
+
+    <div class="team-member" style="border: 1px solid #ddd; padding: 20px; border-radius: 10px; width: 250px; background: #fff;">
+        <div style="font-size: 50px; color: #555; margin-bottom: 10px;">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h4 style="margin: 10px 0; color: #333;">Zeynep Merve Orhan</h4>
+        <p style="color: #777; font-size: 14px;">Grup Üyesi</p>
+    </div>
+
+    <div class="team-member" style="border: 1px solid #ddd; padding: 20px; border-radius: 10px; width: 250px; background: #fff;">
+        <div style="font-size: 50px; color: #555; margin-bottom: 10px;">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h4 style="margin: 10px 0; color: #333;">Beyzanur Kanbay</h4>
+        <p style="color: #777; font-size: 14px;">Grup Üyesi</p>
+    </div>
+
+</div>
+            <p>Bu proje, Bakırçay Üniversitesi Web Programlama dersi kapsamında geliştirilmiştir.</p>
+            </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

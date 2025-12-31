@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı | WeatherFashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">WeatherFashion</a>
+            </div>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="shop.html">Mağaza</a></li>
+                    <li><a href="about.html" style="color:#171818; font-weight:bold;">Hakkımızda</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i> Sepet
+                    <span id="cart-count" style="background:red; color:white; border-radius:50%; padding: 2px 6px; font-size:12px;">0</span>
+                </a>
+                <div id="login-container" style="display: inline-block; margin-left: 15px;">
+                    <button id="login-btn" class="btn-primary" style="padding: 5px 10px; cursor: pointer;">
+                        <i class="fab fa-google"></i> Giriş Yap
+                    </button>
+                </div>
+                <div id="user-info" style="display: none; align-items: center; gap: 10px; margin-left: 15px;">
+                    <img id="user-photo" src="" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%;">
+                    <span id="user-name" style="font-weight: bold; font-size: 14px;"></span>
+                    <button id="logout-btn" style="background: none; border: none; color: red; cursor: pointer; font-size: 12px;">Çıkış</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container" style="padding: 50px 0; min-height: 60vh;">
+        <div id="detail-content" style="display: flex; gap: 40px; flex-wrap: wrap; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+            <h2>Yükleniyor...</h2>
+        </div>
+    </div>
+
+    <script>
+        
+        const products = [
+            { id: 1, name: "Su Geçirmez Siyah Mont", price: 1800, category: "mont", image: "https://images.unsplash.com/photo-1551488852-0801464c9207?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Yağmurlu havalar için ideal, kapüşonlu şişme mont. Su itici kumaşı sayesinde kuru kalırsınız." },
+            { id: 2, name: "Kaşe Uzun Kaban", price: 2500, category: "kaban", image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Soğuk kış günlerinde şıklığınızı tamamlayacak %100 yün kaban. Klasik kesim." },
+            { id: 3, name: "Basic Beyaz Tişört", price: 350, category: "tisort", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "%100 Pamuklu, nefes alan kumaş. Günlük kullanım için ideal." },
+            { id: 4, name: "Örgü Desenli Kazak", price: 850, category: "kazak", image: "https://images.unsplash.com/photo-1624835630664-9f886470081d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Sıcak tutan yumuşak dokulu kışlık kazak. Kaşındırmayan özel iplik." },
+            { id: 5, name: "Kapüşonlu Gri Sweatshirt", price: 700, category: "sweatshirt", image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Günlük kullanım için rahat ve spor kesim. İçi polarlı." },
+            { id: 6, name: "Mavi Jean Pantolon", price: 950, category: "pantolon", image: "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Yüksek belli, slim fit kot pantolon. Likralı kumaş." },
+            { id: 7, name: "Keten Bej Pantolon", price: 1100, category: "pantolon", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Yaz ayları için hafif ve şık keten kumaş. Terletmez." }
+        ];
+
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = products.find(p => p.id === productId);
+        const container = document.getElementById('detail-content');
+
+        if(product) {
+            container.innerHTML = `
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 10px;">
+                </div>
+                <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                    <h1 style="font-size: 32px; margin-bottom: 10px;">${product.name}</h1>
+                    <p style="color: #777; margin-bottom: 20px;">Kategori: <strong>${product.category.toUpperCase()}</strong></p>
+                    <p style="font-size: 18px; line-height: 1.6; margin-bottom: 30px;">
+                        ${product.description}
+                    </p>
+                    <h2 style="color: #27ae60; font-size: 36px; margin-bottom: 30px;">${product.price} TL</h2>
+                    
+                    <button onclick="addToCart(${product.id})" class="btn-primary" 
+                        style="padding: 15px 40px; font-size: 20px; cursor: pointer; background: #333; color: white; border: none; border-radius: 5px;">
+                        <i class="fas fa-shopping-bag"></i> Sepete Ekle
+                    </button>
+                    
+                    <br>
+                    <a href="shop.html" style="text-decoration: underline; color: #555;">← Mağazaya Dön</a>
+                </div>
+            `;
+        } else {
+            container.innerHTML = "<h2>Ürün bulunamadı!</h2><a href='shop.html'>Mağazaya Dön</a>";
+        }
+
+        
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            
+            if(existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert("Ürün sepete eklendi!");
+        }
+    </script>
+</body>
+</html>
